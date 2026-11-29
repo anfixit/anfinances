@@ -20,8 +20,8 @@
   /* Secondary — служебный серый */
   --secondary: #6c7378;
   --on-secondary: #ffffff;
-  --secondary-container: #eceef1;
-  --on-secondary-container: #2b3033;
+  --secondary-container: #f0ece5;
+  --on-secondary-container: #302d28;
 
   /* Tertiary — янтарный акцент для предупреждений */
   --tertiary: #b9762a;
@@ -35,26 +35,27 @@
   --error-container: #fbe3e1;
   --on-error-container: #5c1410;
 
-  /* Поверхности: серая подложка, белые карточки */
-  --background: #eef0f2;
-  --on-background: #333333;
+  /* Поверхности: кремовая подложка, белые карточки. Глубину даёт
+     разница тёплого фона и белой карточки, а не рамка. */
+  --background: #f5f2ec;
+  --on-background: #2e2b26;
   --surface: #ffffff;
-  --on-surface: #333333;
-  --surface-variant: #eceef1;
-  --on-surface-variant: #5d6469; /* 5.2:1 на surface-variant (было 4.1) */
+  --on-surface: #2e2b26; /* 14,1:1 на белом, 12,6:1 на подложке */
+  --surface-variant: #f1ede6;
+  --on-surface-variant: #6b6459; /* 5,85:1 на белом, 4,61:1 на highest */
 
   --surface-container-lowest: #ffffff;
   --surface-container-low: #ffffff;
-  --surface-container: #f5f6f8;
-  --surface-container-high: #eceef1;
-  --surface-container-highest: #e3e6ea;
+  --surface-container: #faf8f4;
+  --surface-container-high: #f1ede6;
+  --surface-container-highest: #e9e4da;
 
-  /* Контуры — основной способ разделять блоки */
-  --outline: #b6bcc2;
-  --outline-variant: #e0e3e7;
+  /* Контуры: теперь разделители внутри блоков, а не их границы */
+  --outline: #bdb6a9;
+  --outline-variant: #e7e2d9;
 
-  --inverse-surface: #2b3033;
-  --inverse-on-surface: #f5f6f8;
+  --inverse-surface: #2e2b26;
+  --inverse-on-surface: #faf8f4;
 
   /* Семантика финансов */
   --income: #2e7a39; /* 5.3:1 на белом (было 4.0) */
@@ -65,27 +66,36 @@
 
   /* Верхняя панель — светлая, с нижней рамкой */
   --app-bar: #ffffff;
-  --on-app-bar: #333333;
+  --on-app-bar: #2e2b26;
 
-  /* Форма — мелкие скругления */
+  /* Форма. Мелкие элементы остаются мелко скруглёнными: на поле
+     ввода радиус карточки выглядит пузырём. */
   --shape-xs: 3px;
   --shape-s: 4px;
-  --shape-m: 6px;
-  --shape-l: 8px;
-  --shape-xl: 12px;
+  --shape-m: 10px;
+  --shape-l: 16px;
+  --shape-xl: 20px;
   --shape-full: 999px;
 
-  /* Высоты: почти плоско, глубина делается рамкой */
-  --elev-1: 0 1px 2px rgba(20, 30, 40, 0.05);
-  --elev-2: 0 1px 3px rgba(20, 30, 40, 0.1);
-  --elev-3: 0 6px 20px rgba(20, 30, 40, 0.16);
+  /* Высоты: мягкая дальняя тень на тёплом чёрном. Она заменила
+     рамку карточки — отсюда второй, более широкий слой. */
+  /* Чем карточка отделена от подложки. Токен, а не правило: тёмных
+     блоков в файле два (ручной и системный), и правило легко
+     продублировать только в одном. */
+  --card-border: none;
+  --card-shadow: var(--elev-2);
+
+  --elev-1: 0 1px 2px rgba(32, 28, 22, 0.05);
+  --elev-2:
+    0 1px 2px rgba(32, 28, 22, 0.05), 0 8px 24px -12px rgba(32, 28, 22, 0.16);
+  --elev-3: 0 6px 20px rgba(32, 28, 22, 0.16);
 
   /* Движение — короче прежнего: плотный интерфейс не пружинит */
   --spring: 160ms cubic-bezier(0.2, 0, 0.2, 1);
   --emphasized: 160ms cubic-bezier(0.2, 0, 0, 1);
 
   /* Сетка */
-  --space: 12px;
+  --space: 16px;
   --content-max: 820px;
 
   color-scheme: light;
@@ -102,7 +112,7 @@
   --primary-container: #17324f;
   --on-primary-container: #cfe3f7;
 
-  --secondary: #8b949e;
+  --secondary: #959ea8;
   --on-secondary: #12171d;
   --secondary-container: #232a34;
   --on-secondary-container: #c9d1d9;
@@ -122,7 +132,7 @@
   --surface: #161b22;
   --on-surface: #c9d1d9;
   --surface-variant: #232a34;
-  --on-surface-variant: #8b949e;
+  --on-surface-variant: #959ea8; /* 4,70:1 на highest (было 4,15) */
 
   --surface-container-lowest: #0d1117;
   --surface-container-low: #161b22;
@@ -145,6 +155,10 @@
   --app-bar: #161b22;
   --on-app-bar: #c9d1d9;
 
+  /* На тёмном тень не видна — карточку держит рамка. */
+  --card-border: 1px solid var(--outline-variant);
+  --card-shadow: none;
+
   --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
   --elev-2: 0 1px 3px rgba(0, 0, 0, 0.6);
   --elev-3: 0 6px 20px rgba(0, 0, 0, 0.7);
@@ -161,7 +175,7 @@
     --primary-container: #17324f;
     --on-primary-container: #cfe3f7;
 
-    --secondary: #8b949e;
+    --secondary: #959ea8;
     --on-secondary: #12171d;
     --secondary-container: #232a34;
     --on-secondary-container: #c9d1d9;
@@ -181,7 +195,7 @@
     --surface: #161b22;
     --on-surface: #c9d1d9;
     --surface-variant: #232a34;
-    --on-surface-variant: #8b949e;
+    --on-surface-variant: #959ea8; /* 4,70:1 на highest (было 4,15) */
 
     --surface-container-lowest: #0d1117;
     --surface-container-low: #161b22;
@@ -204,7 +218,11 @@
     --app-bar: #161b22;
     --on-app-bar: #c9d1d9;
 
-    --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    /* На тёмном тень не видна — карточку держит рамка. */
+  --card-border: 1px solid var(--outline-variant);
+  --card-shadow: none;
+
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
     --elev-2: 0 1px 3px rgba(0, 0, 0, 0.6);
     --elev-3: 0 6px 20px rgba(0, 0, 0, 0.7);
 
@@ -241,8 +259,9 @@ h3 {
 }
 
 h1 {
-  font-size: 1.6rem;
+  font-size: 2rem;
   font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 h2 {
@@ -385,25 +404,29 @@ a {
 /* ── Карточка-контейнер ─────────────────────────────────────── */
 .card {
   background: var(--surface-container-low);
-  border: 1px solid var(--outline-variant);
+  border: var(--card-border);
   border-radius: var(--shape-l);
-  padding: 16px;
+  padding: 20px 22px;
   margin-bottom: var(--space);
+  box-shadow: var(--card-shadow);
 }
 
+/* Вложенная карточка лежит внутри чужой тени — своей ей не нужно,
+   иначе получится тень на тени. */
 .card--inset {
   background: var(--surface-container);
+  box-shadow: none;
 }
 
-/* Заголовок карточки: мелкий, в верхнем регистре — на Хабре так
-   подписаны блоки в сайдбаре, и он не спорит с цифрами. */
+/* Заголовок карточки — название блока, а не подпись к мелочи.
+   Прежний мелкий верхний регистр делал экран похожим на отчёт. */
 .card > h2 {
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--on-surface-variant);
-  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--on-surface);
+  margin: 0 0 16px;
 }
 
 /* ── Кнопки (pill, M3E) ─────────────────────────────────────── */
@@ -598,6 +621,20 @@ select:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* Карточка отделяется тенью, строка списка — волосяной рамкой.
+   Десяток строк с тенями выглядел бы рябью, а на кремовой подложке
+   белый блок совсем без края теряется: белое к кремовому 1,12:1. */
+.row,
+.rates,
+.tx-row,
+.acc-card,
+.rec-row,
+.budget-row,
+.budget-group,
+.credit-card {
+  border: 1px solid var(--outline-variant);
 }
 
 /* ── Списки / строки ────────────────────────────────────────── */
@@ -1026,7 +1063,8 @@ select:focus {
   padding: 32px;
   border-radius: var(--shape-l);
   background: var(--surface-container-lowest);
-  box-shadow: var(--elevation-2, 0 8px 24px rgba(0, 0, 0, 0.08));
+  box-shadow: var(--card-shadow);
+  border: var(--card-border);
 }
 
 .login-card h1 {

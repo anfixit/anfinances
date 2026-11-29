@@ -178,6 +178,8 @@
 }
 
 .acc-total .num {
+  font-family: "Inter", system-ui, sans-serif;
+  letter-spacing: -0.02em;
   font-size: 1.4rem;
   font-weight: 600;
 }
