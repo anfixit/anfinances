@@ -136,6 +136,12 @@
   gap: 8px;
 }
 
+/* Линия только МЕЖДУ платежами: первая строка прежде отчёркивалась
+   прямо под заголовком карточки, как и в `.data-table`. */
+.credit-payments li:first-child .credit-payment-row {
+  border-top: none;
+}
+
 .credit-payment-row {
   display: flex;
   justify-content: space-between;

@@ -20,8 +20,8 @@
   /* Secondary — служебный серый */
   --secondary: #6c7378;
   --on-secondary: #ffffff;
-  --secondary-container: #eceef1;
-  --on-secondary-container: #2b3033;
+  --secondary-container: #f0ece5;
+  --on-secondary-container: #302d28;
 
   /* Tertiary — янтарный акцент для предупреждений */
   --tertiary: #b9762a;
@@ -55,7 +55,7 @@
   --outline-variant: #e7e2d9;
 
   --inverse-surface: #2e2b26;
-  --inverse-on-surface: #f5f6f8;
+  --inverse-on-surface: #faf8f4;
 
   /* Семантика финансов */
   --income: #2e7a39; /* 5.3:1 на белом (было 4.0) */
@@ -79,6 +79,12 @@
 
   /* Высоты: мягкая дальняя тень на тёплом чёрном. Она заменила
      рамку карточки — отсюда второй, более широкий слой. */
+  /* Чем карточка отделена от подложки. Токен, а не правило: тёмных
+     блоков в файле два (ручной и системный), и правило легко
+     продублировать только в одном. */
+  --card-border: none;
+  --card-shadow: var(--elev-2);
+
   --elev-1: 0 1px 2px rgba(32, 28, 22, 0.05);
   --elev-2:
     0 1px 2px rgba(32, 28, 22, 0.05), 0 8px 24px -12px rgba(32, 28, 22, 0.16);
@@ -106,7 +112,7 @@
   --primary-container: #17324f;
   --on-primary-container: #cfe3f7;
 
-  --secondary: #8b949e;
+  --secondary: #959ea8;
   --on-secondary: #12171d;
   --secondary-container: #232a34;
   --on-secondary-container: #c9d1d9;
@@ -149,6 +155,10 @@
   --app-bar: #161b22;
   --on-app-bar: #c9d1d9;
 
+  /* На тёмном тень не видна — карточку держит рамка. */
+  --card-border: 1px solid var(--outline-variant);
+  --card-shadow: none;
+
   --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
   --elev-2: 0 1px 3px rgba(0, 0, 0, 0.6);
   --elev-3: 0 6px 20px rgba(0, 0, 0, 0.7);
@@ -165,7 +175,7 @@
     --primary-container: #17324f;
     --on-primary-container: #cfe3f7;
 
-    --secondary: #8b949e;
+    --secondary: #959ea8;
     --on-secondary: #12171d;
     --secondary-container: #232a34;
     --on-secondary-container: #c9d1d9;
@@ -208,7 +218,11 @@
     --app-bar: #161b22;
     --on-app-bar: #c9d1d9;
 
-    --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    /* На тёмном тень не видна — карточку держит рамка. */
+  --card-border: 1px solid var(--outline-variant);
+  --card-shadow: none;
+
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
     --elev-2: 0 1px 3px rgba(0, 0, 0, 0.6);
     --elev-3: 0 6px 20px rgba(0, 0, 0, 0.7);
 
@@ -390,18 +404,11 @@ a {
 /* ── Карточка-контейнер ─────────────────────────────────────── */
 .card {
   background: var(--surface-container-low);
-  border: none;
+  border: var(--card-border);
   border-radius: var(--shape-l);
   padding: 20px 22px;
   margin-bottom: var(--space);
-  box-shadow: var(--elev-2);
-}
-
-/* В тёмной теме всё наоборот: тень на тёмном не видно, поэтому
-   карточку по-прежнему держит рамка. */
-[data-theme="dark"] .card {
-  border: 1px solid var(--outline-variant);
-  box-shadow: none;
+  box-shadow: var(--card-shadow);
 }
 
 /* Вложенная карточка лежит внутри чужой тени — своей ей не нужно,
@@ -614,6 +621,20 @@ select:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* Карточка отделяется тенью, строка списка — волосяной рамкой.
+   Десяток строк с тенями выглядел бы рябью, а на кремовой подложке
+   белый блок совсем без края теряется: белое к кремовому 1,12:1. */
+.row,
+.rates,
+.tx-row,
+.acc-card,
+.rec-row,
+.budget-row,
+.budget-group,
+.credit-card {
+  border: 1px solid var(--outline-variant);
 }
 
 /* ── Списки / строки ────────────────────────────────────────── */
@@ -1042,7 +1063,8 @@ select:focus {
   padding: 32px;
   border-radius: var(--shape-l);
   background: var(--surface-container-lowest);
-  box-shadow: var(--elevation-2, 0 8px 24px rgba(0, 0, 0, 0.08));
+  box-shadow: var(--card-shadow);
+  border: var(--card-border);
 }
 
 .login-card h1 {
