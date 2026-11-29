@@ -11,10 +11,16 @@
   color: var(--on-surface-variant);
 }
 
-.capital-value {
-  font-size: 2.2rem;
+/* Заголовочные числа — пропорциональным шрифтом. Моноширинный нужен
+   там, где колонки должны совпадать; здесь совпадать нечему, а
+   выглядит он распечаткой. Класс `.num` на тех же элементах ставит
+   моноширинный, поэтому селектор специфичнее. */
+.capital-value,
+.capital-value.num {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 2.4rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .capital-warning {
@@ -145,21 +151,18 @@
 .rules-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1px;
-  /* Рамки-разделители одним пикселем: сетка из фона просвечивает
-     между плитками, отдельных border у плиток нет. */
-  background: var(--outline-variant);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--shape-s);
-  overflow: hidden;
+  gap: 10px;
 }
 
+/* Плитка — отдельный предмет со своей заливкой, а не ячейка сетки,
+   разделённая просвечивающей рамкой. */
 .rule {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 12px 14px;
-  background: var(--surface-container-low);
+  padding: 14px 16px;
+  background: var(--surface-container);
+  border-radius: var(--shape-m);
 }
 
 .rule-n {
@@ -175,9 +178,12 @@
   line-height: 1.25;
 }
 
-.rule-value {
-  font-size: 1.25rem;
+.rule-value,
+.rule-value.num {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.3rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .rule-hint {
@@ -189,11 +195,11 @@
 /* Выполнено — зелёная засечка слева, нет — красная. Цветом залит
    только край: заливка всей плитки превратила бы дашборд в светофор. */
 .rule--ok {
-  box-shadow: inset 3px 0 0 var(--income);
+  border-left: 3px solid var(--income);
 }
 
 .rule--warn {
-  box-shadow: inset 3px 0 0 var(--expense);
+  border-left: 3px solid var(--expense);
 }
 
 .rule--warn .rule-value {
@@ -208,8 +214,13 @@
   font-size: 0.9rem;
 }
 
+/* Линия только МЕЖДУ строками: первая строка под заголовком
+   карточки прежде отчёркивалась зря. */
 .data-table td {
-  padding: 6px 0;
+  padding: 8px 0;
+}
+
+.data-table tr + tr td {
   border-top: 1px solid var(--outline-variant);
 }
 
